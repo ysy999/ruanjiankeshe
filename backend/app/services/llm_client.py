@@ -45,18 +45,23 @@ class LLMClient:
         self.timeout = timeout
         self.retry_count = retry_count
 
-    async def chat(self, messages: list[dict]) -> str:
+    async def chat(self, messages: list[dict], max_tokens: int | None = None, extra_body: dict[str, Any] | None = None) -> str:
         started = time.perf_counter()
         try:
             last_error: Exception | None = None
             for attempt in range(self.retry_count + 1):
                 try:
                     def invoke() -> str:
-                        response = _client(self.api_key, self.base_url, self.timeout).chat.completions.create(
-                            model=self.model,
-                            messages=messages,
-                            stream=False,
-                        )
+                        kwargs: dict[str, Any] = {
+                            "model": self.model,
+                            "messages": messages,
+                            "stream": False,
+                        }
+                        if max_tokens is not None:
+                            kwargs["max_tokens"] = max_tokens
+                        if extra_body:
+                            kwargs["extra_body"] = extra_body
+                        response = _client(self.api_key, self.base_url, self.timeout).chat.completions.create(**kwargs)
                         content = response.choices[0].message.content
                         if isinstance(content, str):
                             return content
@@ -129,11 +134,15 @@ llm_client = LLMClient()
 
 async def classify_intent(messages: list[dict[str, str]]) -> str:
     try:
-        result = (await llm_client.chat(messages)).strip().lower()
+        result = (await llm_client.chat(
+            messages,
+            max_tokens=16,
+            extra_body={"thinking": {"type": "disabled"}},
+        )).strip().lower()
     except Exception:
         logger.exception("Intent classification failed")
         raise
-    return result if result in {"knowledge", "order", "chitchat"} else "chitchat"
+    return result if result in {"knowledge", "order", "chitchat", "human"} else "chitchat"
 
 
 async def chat_stream(messages: list[dict[str, str]]) -> AsyncIterator[str]:

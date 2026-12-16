@@ -2,6 +2,7 @@ import asyncio
 import json
 import logging
 import re
+import sys
 import time
 from uuid import uuid4
 from contextlib import AsyncExitStack
@@ -31,7 +32,9 @@ class MCPClient:
             transport = await stack.enter_async_context(
                 stdio_client(
                     StdioServerParameters(
-                        command="python",
+                        # Must be the running interpreter, not a bare "python": the MCP server
+                        # shares this venv's dependencies (python-dotenv, mcp, pymysql).
+                        command=sys.executable,
                         args=["-m", "mcp_server.main"],
                         cwd=str(Path(__file__).resolve().parents[3]),
                     )

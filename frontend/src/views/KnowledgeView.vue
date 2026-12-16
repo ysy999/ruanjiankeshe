@@ -144,6 +144,16 @@ function statusLabel(status: string) {
   return labels[status.toLowerCase()] ?? status;
 }
 
+function formatTime(value: string) {
+  if (!value) return "";
+  // 后端存的是 UTC 时间，不带时区后缀时补上 Z 再转本地时间展示
+  const iso = /[zZ]|[+-]\d{2}:?\d{2}$/.test(value) ? value : `${value}Z`;
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return value;
+  const pad = (part: number) => String(part).padStart(2, "0");
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())} ${pad(date.getHours())}:${pad(date.getMinutes())}:${pad(date.getSeconds())}`;
+}
+
 onMounted(() => {
   void refreshDocuments();
   void refreshMetrics();
@@ -202,8 +212,10 @@ onMounted(() => {
         <el-table-column prop="filename" label="文件名" min-width="190" show-overflow-tooltip />
         <el-table-column prop="doc_type" label="类型" width="95" />
         <el-table-column prop="chunk_count" label="分块数" width="90" />
-        <el-table-column prop="version" label="版本" width="75" />
-        <el-table-column prop="updated_at" label="更新时间" min-width="155" />
+        <el-table-column prop="version" label="版本" width="150" />
+        <el-table-column prop="updated_at" label="更新时间" min-width="170">
+          <template #default="{ row }">{{ formatTime(row.updated_at) }}</template>
+        </el-table-column>
         <el-table-column label="状态" width="100">
           <template #default="{ row }">
             <el-tag :type="statusType(row.status)" effect="light" round>{{ statusLabel(row.status) }}</el-tag>

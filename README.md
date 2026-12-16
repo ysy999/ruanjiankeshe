@@ -13,7 +13,7 @@
 打开 PowerShell，先进入项目文件夹：
 
 ```powershell
-cd C:\Users\A\Desktop\ruanjiankeshe
+cd D:\Project\ruanjiankeshe
 ```
 
 如果 `backend\.env` 还不存在，复制一份示例配置：
@@ -49,10 +49,12 @@ EMBEDDING_MODEL=text-embedding-v4
 py -3.11 -m venv backend\.venv
 .\backend\.venv\Scripts\python.exe -m pip install --upgrade pip
 .\backend\.venv\Scripts\python.exe -m pip install -r backend\requirements.txt
+.\backend\.venv\Scripts\python.exe -m pip install -r mcp_server\requirements.txt
 .\backend\.venv\Scripts\python.exe backend\init_db.py
 ```
 
-看到 `Database initialized` 就表示数据库准备好了。这一步只需第一次运行时做。
+MCP 服务与后端共用同一个虚拟环境，所以 `mcp_server\requirements.txt` 必须一起装，否则后端启动时会报
+`MCP server connection failed`。看到 `Database initialized` 就表示数据库准备好了。这一步只需第一次运行时做。
 
 ### 4. 安装前端依赖
 
@@ -70,7 +72,7 @@ npm install
 ### 窗口一：启动后端
 
 ```powershell
-cd C:\Users\A\Desktop\ruanjiankeshe\backend
+cd D:\Project\ruanjiankeshe\backend
 .\.venv\Scripts\python.exe -m uvicorn main:app --host 127.0.0.1 --port 8000
 ```
 
@@ -79,7 +81,7 @@ cd C:\Users\A\Desktop\ruanjiankeshe\backend
 ### 窗口二：启动前端
 
 ```powershell
-cd C:\Users\A\Desktop\ruanjiankeshe\frontend
+cd D:\Project\ruanjiankeshe\frontend
 npm run dev
 ```
 
@@ -97,6 +99,37 @@ http://localhost:5173/chat
 - **聊天 `/chat`**：新建对话、发送消息和查看历史会话。AI 回复需要有效且有权限的模型 API Key 和可用额度。
 - **偏好设置 `/settings`**：设置回复风格、长度、是否显示来源和昵称。
 - **知识管理 `/knowledge`**：知识库管理页面。目前知识检索和部分管理接口还没有完整接通；基础页面启动不需要 Docker。
+
+## Jev 决策模型（选做）
+
+聊天请求在调用知识检索、订单工具或大模型回答之前，会先经过意图决策链路，决定走 `knowledge`（知识库问答）、`order`（订单/物流查询）、`chitchat`（闲聊）还是 `human`（转人工）：
+
+1. 强规则短路：消息包含明确的订单号或明确要求人工客服时直接路由，不消耗模型调用。
+2. Jev 决策模型：在 `backend\.env` 配置 `JEV_API_KEY` 后，一次结构化调用同时返回意图分类（Choice）和转人工概率（Noul），置信度不足或转人工概率超过阈值时按规则处理。
+3. 普通 LLM 后备：Jev 未配置、超时、报错或置信度低于阈值时，自动降级到 DeepSeek 等普通 LLM 做四分类。
+4. 规则与安全兜底：LLM 也失败时回退关键词规则；仍无法判断则转人工。路由来源与是否触发后备会通过 SSE `decision` 事件显示在对话页。
+
+可在 [TypeSafe 控制台](https://console.typesafe.ai/keys) 申请 API Key（Jev 按输入 token 计费，约 $0.042/百万 token，输出免费），然后填写：
+
+```text
+DECISION_MODE=hybrid
+JEV_API_KEY=你的TypeSafe_API密钥
+JEV_BASE_URL=https://api.typesafe.ai
+JEV_MODEL=jev-latest
+JEV_TIMEOUT_SECONDS=2.5
+JEV_CONFIDENCE_THRESHOLD=0.55
+JEV_HUMAN_THRESHOLD=0.7
+```
+
+`DECISION_MODE` 可取 `hybrid`（默认，完整链路）、`rule`（只用规则）、`jev` 或 `llm`。不填 `JEV_API_KEY` 时 Jev 自动跳过，其余功能不受影响。
+
+对比实验脚本使用 60 条中文客服意图标注数据（`scripts\jev_eval_dataset.json`），在项目根目录运行：
+
+```powershell
+.\backend\.venv\Scripts\python.exe scripts\jev_eval.py --methods rule,jev,llm --output scripts\jev_eval_result.json
+```
+
+脚本分别统计规则、Jev 和普通 LLM 的正确率、macro-F1、平均/P95 耗时、token 消耗与费用。`jev` 未配置 Key 时会自动跳过并提示；`llm` 会调用 60 次短分类请求（已限制输出 8 token，高峰时段总费用约 1 分钱以内），如不想消耗额度，可先只运行 `--methods rule`。
 
 ## 常见情况
 

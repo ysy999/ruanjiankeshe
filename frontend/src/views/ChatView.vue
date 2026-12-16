@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { nextTick, onMounted, ref } from "vue";
+import { nextTick, onMounted, reactive, ref } from "vue";
 import { ElMessage } from "element-plus";
 import { apiFetch } from "@/api/client";
 import SessionSidebar from "@/components/SessionSidebar.vue";
@@ -12,6 +12,7 @@ type ChatMessage = {
   content: string;
   citations: Citation[];
   citationsOpen: boolean;
+  status?: string;
   feedbackScore?: number;
   feedbackSending?: boolean;
   errorMessage?: string;
@@ -89,6 +90,34 @@ function applyEvent(type: string, payload: unknown, assistant: ChatMessage) {
   } else if (type === "error") {
     assistant.errorMessage = String(typeof payload === "string" ? payload : data.msg ?? data.message ?? "对话请求失败");
     assistant.content = assistant.content || assistant.errorMessage;
+  } else if (type === "decision") {
+    const intentLabels: Record<string, string> = {
+      knowledge: "知识库问答",
+      order: "订单查询",
+      chitchat: "闲聊",
+      human: "转人工",
+    };
+    const sourceLabels: Record<string, string> = {
+      rule: "规则",
+      jev: "Jev 决策模型",
+      llm: "大模型",
+      rule_fallback: "规则后备",
+      fallback: "安全兜底",
+    };
+    const intentKey = typeof data.intent === "string" ? data.intent : "";
+    const sourceKey = typeof data.source === "string" ? data.source : "";
+    const fallback = typeof data.fallback_reason === "string" ? data.fallback_reason : "";
+    assistant.status = `意图识别：${intentLabels[intentKey] ?? intentKey} · ${sourceLabels[sourceKey] ?? sourceKey}${fallback ? "（已触发后备）" : ""}`;
+  } else if (type === "tool") {
+    const toolLabels: Record<string, string> = {
+      get_order_status: "订单状态",
+      get_logistics: "物流信息",
+    };
+    const toolName = typeof data.tool === "string" ? data.tool : "";
+    const label = toolLabels[toolName] ?? toolName ?? "外部工具";
+    assistant.status = data.ok === false
+      ? `${label}查询未成功：${String(data.error ?? "未知原因")}`
+      : `已调用${label}工具，正在整理结果`;
   } else if (type === "done" && typeof data.message_id === "number") {
     assistant.id = data.message_id;
   }
@@ -122,7 +151,7 @@ async function sendMessage() {
   }
   draft.value = "";
   const userMessage: ChatMessage = { id: nextId++, role: "user", content: message, citations: [], citationsOpen: false };
-  const assistant: ChatMessage = { id: nextId++, role: "assistant", content: "", citations: [], citationsOpen: false };
+  const assistant = reactive<ChatMessage>({ id: nextId++, role: "assistant", content: "", citations: [], citationsOpen: false });
   messages.value.push(userMessage, assistant);
   sending.value = true;
   await scrollToBottom();
@@ -219,6 +248,7 @@ function onInputKeydown(event: KeyboardEvent) {
         <article v-for="item in messages" :key="item.id" class="message-row" :class="item.role">
           <div v-if="item.role === 'assistant'" class="avatar assistant-avatar">AI</div>
           <div class="message-column">
+            <p v-if="item.role === 'assistant' && item.status" class="tool-status">{{ item.status }}</p>
             <div class="bubble" :class="[`${item.role}-bubble`, { 'error-bubble': item.errorMessage }]">
               <span v-if="item.content" :class="{ 'error-text': item.errorMessage }">{{ item.errorMessage || item.content }}</span>
               <span v-else-if="sending && item === messages[messages.length - 1]" class="typing"><i></i><i></i><i></i></span>
@@ -276,6 +306,7 @@ function onInputKeydown(event: KeyboardEvent) {
 .messages-scroll { flex: 1; min-height: 0; }.message-list { padding: 28px 28px 20px; }.message-row { display: flex; align-items: flex-start; gap: 10px; margin: 0 0 24px; }.message-row.user { justify-content: flex-end; }.message-column { max-width: min(76%, 650px); }.avatar { flex: 0 0 32px; width: 32px; height: 32px; display: grid; place-items: center; border-radius: 11px; font-size: 11px; font-weight: 700; }.assistant-avatar { background: #f0f2f7; color: #63718a; }.user-avatar { background: #eaf2ff; color: #4788e8; }
 .bubble { padding: 12px 16px; border-radius: 16px; font-size: 14px; line-height: 1.75; white-space: pre-wrap; overflow-wrap: anywhere; }.assistant-bubble { background: #f3f5f8; color: #364257; border-top-left-radius: 5px; }.user-bubble { background: #e8f2ff; color: #24456e; border-top-right-radius: 5px; }.citations { margin-top: 8px; border: 1px solid #edf0f5; border-radius: 10px; overflow: hidden; }.citation-card { padding: 8px 10px; margin-bottom: 8px; border-radius: 8px; background: #f7f9fc; }.citation-card strong { color: #465875; font-size: 12px; }.citation-card p { margin: 5px 0 0; color: #78859a; font-size: 12px; line-height: 1.6; }.typing { display: inline-flex; gap: 4px; align-items: center; height: 18px; }.typing i { width: 6px; height: 6px; border-radius: 50%; background: #9aa6b8; animation: pulse 1s infinite ease-in-out; }.typing i:nth-child(2) { animation-delay: .15s; }.typing i:nth-child(3) { animation-delay: .3s; }@keyframes pulse { 50% { opacity: .3; transform: translateY(-3px); } }
 .error-bubble { background: #fff5f5; }.error-text { color: #d94b4b; }
+.tool-status { margin: 0 0 6px; font-size: 12px; line-height: 1.6; color: #7b8ba6; }
 .message-feedback { display: flex; gap: 2px; margin-top: 5px; }.message-feedback :deep(.el-button) { width: 28px; height: 28px; margin: 0; color: #9aa5b5; }.message-feedback :deep(.el-button:hover) { color: #5289df; background: #f0f5ff; }.message-feedback .selected { color: #5289df; }
 .stream-status { margin: -8px 0 10px 42px; color: #99a3b3; font-size: 12px; }.status-dot { display: inline-block; width: 6px; height: 6px; margin-right: 7px; border-radius: 50%; background: #72a9f8; animation: pulse 1s infinite; }.welcome { height: 100%; min-height: 360px; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #9aa5b5; }.welcome-icon { display: grid; place-items: center; width: 54px; height: 54px; border-radius: 18px; background: #f1f5ff; color: #7699ed; font-size: 27px; }.welcome h2 { margin: 18px 0 6px; color: #43516a; font-size: 20px; font-weight: 600; }.welcome p { margin: 0; font-size: 13px; }
 .composer-wrap { flex: 0 0 auto; padding: 14px 24px 10px; border-top: 1px solid #edf0f5; background: #fff; }.composer { display: flex; align-items: flex-end; gap: 12px; padding: 10px 10px 10px 14px; border: 1px solid #e5eaf1; border-radius: 16px; box-shadow: 0 5px 20px #344b6b0d; }.composer :deep(.el-textarea__inner) { padding: 7px 0; border: 0; box-shadow: none; font-size: 14px; line-height: 1.6; }.composer :deep(.el-textarea__inner:focus) { box-shadow: none; }.composer .el-button { height: 38px; padding: 0 19px; border-radius: 11px; }.composer-hint { margin: 8px 0 0; text-align: center; color: #a3adbb; font-size: 11px; }

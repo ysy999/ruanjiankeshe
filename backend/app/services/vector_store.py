@@ -127,20 +127,18 @@ def search(
 
 
 def mark_deprecated(doc_name: str, old_version: str) -> None:
+    """Remove the vectors of a superseded (or deleted) document version."""
     client = _client()
     try:
         if not client.has_collection(collection_name=COLLECTION_NAME):
             return
-        rows = client.query(
+        escaped_name = doc_name.replace('"', '\\"')
+        escaped_version = old_version.replace('"', '\\"')
+        client.delete(
             collection_name=COLLECTION_NAME,
-            filter=f'doc_name == "{doc_name.replace(chr(34), chr(92) + chr(34))}" and version == "{old_version.replace(chr(34), chr(92) + chr(34))}"',
-            output_fields=["id", "chunk_text", "vector", "doc_name", "version", "page", "doc_type"],
+            filter=f'doc_name == "{escaped_name}" and version == "{escaped_version}"',
         )
-        for row in rows:
-            row["version"] = "deprecated"
-        if rows:
-            client.upsert(collection_name=COLLECTION_NAME, data=rows)
-            client.flush(collection_name=COLLECTION_NAME)
+        client.flush(collection_name=COLLECTION_NAME)
     finally:
         client.close()
 

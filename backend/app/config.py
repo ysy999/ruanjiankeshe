@@ -30,6 +30,15 @@ class Settings(BaseSettings):
     EMBEDDING_DIM: int = 1024
     MILVUS_HOST: str = "127.0.0.1"
     MILVUS_PORT: int = 19530
+    # Decision routing: hybrid = rule short-circuit -> Jev -> LLM -> rule/fallback.
+    DECISION_MODE: str = "hybrid"
+    JEV_API_KEY: str = ""
+    JEV_BASE_URL: str = "https://api.typesafe.ai"
+    JEV_MODEL: str = "jev-latest"
+    JEV_TIMEOUT_SECONDS: float = 2.5
+    JEV_CONFIDENCE_THRESHOLD: float = 0.55
+    JEV_HUMAN_THRESHOLD: float = 0.7
+    JEV_INPUT_PRICE_PER_M_USD: float = 0.042
     CORS_ORIGINS: Annotated[list[str], NoDecode] = Field(
         default_factory=lambda: ["http://localhost:5173"]
     )

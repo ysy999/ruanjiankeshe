@@ -1,0 +1,1365 @@
+{
+  "config": {
+    "dataset": "D:\\Project\\ruanjiankeshe\\scripts\\jev_eval_dataset.json",
+    "samples": 60,
+    "jev_model": "jev-latest",
+    "llm_model": "deepseek-flash",
+    "llm_input_price_cny_per_m": 2.0,
+    "llm_output_price_cny_per_m": 8.0,
+    "jev_input_price_usd_per_m": 0.042
+  },
+  "results": [
+    {
+      "method": "rule",
+      "samples": 60,
+      "accuracy": 0.8667,
+      "macro_f1": 0.9079,
+      "avg_latency_ms": 0,
+      "p95_latency_ms": 0,
+      "total_input_tokens": 0,
+      "total_cost_usd": 0.0,
+      "avg_cost_usd": 0.0,
+      "unresolved_or_error": 6,
+      "per_class": {
+        "knowledge": {
+          "precision": 0.8824,
+          "recall": 1.0,
+          "f1": 0.9375,
+          "support": 15
+        },
+        "order": {
+          "precision": 1.0,
+          "recall": 0.8667,
+          "f1": 0.9286,
+          "support": 15
+        },
+        "chitchat": {
+          "precision": 1.0,
+          "recall": 0.6667,
+          "f1": 0.8,
+          "support": 15
+        },
+        "human": {
+          "precision": 1.0,
+          "recall": 0.9333,
+          "f1": 0.9655,
+          "support": 15
+        }
+      },
+      "errors": {
+        "chitchat->knowledge": 1,
+        "chitchat->uncertain": 4,
+        "human->uncertain": 1,
+        "order->knowledge": 1,
+        "order->uncertain": 1
+      },
+      "details": [
+        {
+          "text": "签收后几天内可以无理由退货？",
+          "label": "knowledge",
+          "pred": "knowledge",
+          "confidence": 0.8,
+          "latency_ms": 0,
+          "input_tokens": 0,
+          "cost_usd": 0.0,
+          "note": "keyword_score"
+        },
+        {
+          "text": "退款一般多久到账？",
+          "label": "knowledge",
+          "pred": "knowledge",
+          "confidence": 0.8,
+          "latency_ms": 0,
+          "input_tokens": 0,
+          "cost_usd": 0.0,
+          "note": "keyword_score"
+        },
+        {
+          "text": "退货运费由谁承担？",
+          "label": "knowledge",
+          "pred": "knowledge",
+          "confidence": 0.8,
+          "latency_ms": 0,
+          "input_tokens": 0,
+          "cost_usd": 0.0,
+          "note": "keyword_score"
+        },
+        {
+          "text": "发票怎么开？",
+          "label": "knowledge",
+          "pred": "knowledge",
+          "confidence": 0.8,
+          "latency_ms": 0,
+          "input_tokens": 0,
+          "cost_usd": 0.0,
+          "note": "keyword_score"
+        },
+        {
+          "text": "商品保修期是多长时间？",
+          "label": "knowledge",
+          "pred": "knowledge",
+          "confidence": 0.7,
+          "latency_ms": 0,
+          "input_tokens": 0,
+          "cost_usd": 0.0,
+          "note": "keyword_score"
+        },
+        {
+          "text": "耳机支持七天无理由退货吗？",
+          "label": "knowledge",
+          "pred": "knowledge",
+          "confidence": 0.8,
+          "latency_ms": 0,
+          "input_tokens": 0,
+          "cost_usd": 0.0,
+          "note": "keyword_score"
+        },
+        {
+          "text": "换货需要满足什么条件？",
+          "label": "knowledge",
+          "pred": "knowledge",
+          "confidence": 0.7,
+          "latency_ms": 0,
+          "input_tokens": 0,
+          "cost_usd": 0.0,
+          "note": "keyword_score"
+        },
+        {
+          "text": "定制商品可以退货吗？",
+          "label": "knowledge",
+          "pred": "knowledge",
+          "confidence": 0.8,
+          "latency_ms": 0,
+          "input_tokens": 0,
+          "cost_usd": 0.0,
+          "note": "keyword_score"
+        },
+        {
+          "text": "你们支持哪些支付方式？",
+          "label": "knowledge",
+          "pred": "knowledge",
+          "confidence": 0.7,
+          "latency_ms": 0,
+          "input_tokens": 0,
+          "cost_usd": 0.0,
+          "note": "keyword_score"
+        },
+        {
+          "text": "会员有什么优惠活动？",
+          "label": "knowledge",
+          "pred": "knowledge",
+          "confidence": 0.85,
+          "latency_ms": 0,
+          "input_tokens": 0,
+          "cost_usd": 0.0,
+          "note": "keyword_score"
+        },
+        {
+          "text": "这款耳机有什么规格参数？",
+          "label": "knowledge",
+          "pred": "knowledge",
+          "confidence": 0.8,
+          "latency_ms": 0,
+          "input_tokens": 0,
+          "cost_usd": 0.0,
+          "note": "keyword_score"
+        },
+        {
+          "text": "售后维修流程是什么？",
+          "label": "knowledge",
+          "pred": "knowledge",
+          "confidence": 0.85,
+          "latency_ms": 0,
+          "input_tokens": 0,
+          "cost_usd": 0.0,
+          "note": "keyword_score"
+        },
+        {
+          "text": "怎么联系客服处理退货？",
+          "label": "knowledge",
+          "pred": "knowledge",
+          "confidence": 0.8,
+          "latency_ms": 0,
+          "input_tokens": 0,
+          "cost_usd": 0.0,
+          "note": "keyword_score"
+        },
+        {
+          "text": "保修期内维修收费吗？",
+          "label": "knowledge",
+          "pred": "knowledge",
+          "confidence": 0.8,
+          "latency_ms": 0,
+          "input_tokens": 0,
+          "cost_usd": 0.0,
+          "note": "keyword_score"
+        },
+        {
+          "text": "拆封后的贴身用品能退吗？",
+          "label": "knowledge",
+          "pred": "knowledge",
+          "confidence": 0.7,
+          "latency_ms": 0,
+          "input_tokens": 0,
+          "cost_usd": 0.0,
+          "note": "keyword_score"
+        },
+        {
+          "text": "帮我查一下订单 O20261001001",
+          "label": "order",
+          "pred": "order",
+          "confidence": 0.99,
+          "latency_ms": 0,
+          "input_tokens": 0,
+          "cost_usd": 0.0,
+          "note": "order_id_regex"
+        },
+        {
+          "text": "我的订单什么时候发货？",
+          "label": "order",
+          "pred": "order",
+          "confidence": 0.8,
+          "latency_ms": 0,
+          "input_tokens": 0,
+          "cost_usd": 0.0,
+          "note": "keyword_score"
+        },
+        {
+          "text": "O20261002002 现在物流到哪了？",
+          "label": "order",
+          "pred": "order",
+          "confidence": 0.99,
+          "latency_ms": 0,
+          "input_tokens": 0,
+          "cost_usd": 0.0,
+          "note": "order_id_regex"
+        },
+        {
+          "text": "查一下快递单号 SF1234567890",
+          "label": "order",
+          "pred": "order",
+          "confidence": 0.7,
+          "latency_ms": 0,
+          "input_tokens": 0,
+          "cost_usd": 0.0,
+          "note": "keyword_score"
+        },
+        {
+          "text": "我买的耳机怎么还没到？",
+          "label": "order",
+          "pred": "knowledge",
+          "confidence": 0.7,
+          "latency_ms": 0,
+          "input_tokens": 0,
+          "cost_usd": 0.0,
+          "note": "keyword_score"
+        },
+        {
+          "text": "订单显示已签收但我没收到",
+          "label": "order",
+          "pred": "order",
+          "confidence": 0.8,
+          "latency_ms": 0,
+          "input_tokens": 0,
+          "cost_usd": 0.0,
+          "note": "keyword_score"
+        },
+        {
+          "text": "帮我看看我的包裹走到哪里了",
+          "label": "order",
+          "pred": "order",
+          "confidence": 0.8,
+          "latency_ms": 0,
+          "input_tokens": 0,
+          "cost_usd": 0.0,
+          "note": "keyword_score"
+        },
+        {
+          "text": "这笔订单能加急发货吗？",
+          "label": "order",
+          "pred": "order",
+          "confidence": 0.8,
+          "latency_ms": 0,
+          "input_tokens": 0,
+          "cost_usd": 0.0,
+          "note": "keyword_score"
+        },
+        {
+          "text": "物流好几天没更新了，帮我查一下",
+          "label": "order",
+          "pred": "uncertain",
+          "confidence": 0.0,
+          "latency_ms": 0,
+          "input_tokens": 0,
+          "cost_usd": 0.0,
+          "note": "no_keyword_match"
+        },
+        {
+          "text": "订单 O20261003003 的状态是什么",
+          "label": "order",
+          "pred": "order",
+          "confidence": 0.99,
+          "latency_ms": 0,
+          "input_tokens": 0,
+          "cost_usd": 0.0,
+          "note": "order_id_regex"
+        },
+        {
+          "text": "我昨天的订单怎么还没发货",
+          "label": "order",
+          "pred": "order",
+          "confidence": 0.8,
+          "latency_ms": 0,
+          "input_tokens": 0,
+          "cost_usd": 0.0,
+          "note": "keyword_score"
+        },
+        {
+          "text": "帮我看下这个订单的配送进度",
+          "label": "order",
+          "pred": "order",
+          "confidence": 0.8,
+          "latency_ms": 0,
+          "input_tokens": 0,
+          "cost_usd": 0.0,
+          "note": "keyword_score"
+        },
+        {
+          "text": "快递员联系不上怎么办，帮我查下物流",
+          "label": "order",
+          "pred": "order",
+          "confidence": 0.8,
+          "latency_ms": 0,
+          "input_tokens": 0,
+          "cost_usd": 0.0,
+          "note": "keyword_score"
+        },
+        {
+          "text": "订单里的商品什么时候能送到",
+          "label": "order",
+          "pred": "order",
+          "confidence": 0.7,
+          "latency_ms": 0,
+          "input_tokens": 0,
+          "cost_usd": 0.0,
+          "note": "keyword_score"
+        },
+        {
+          "text": "查一下 O20261004004 这单到哪了",
+          "label": "order",
+          "pred": "order",
+          "confidence": 0.99,
+          "latency_ms": 0,
+          "input_tokens": 0,
+          "cost_usd": 0.0,
+          "note": "order_id_regex"
+        },
+        {
+          "text": "你好",
+          "label": "chitchat",
+          "pred": "chitchat",
+          "confidence": 0.7,
+          "latency_ms": 0,
+          "input_tokens": 0,
+          "cost_usd": 0.0,
+          "note": "keyword_score"
+        },
+        {
+          "text": "嗨，在吗",
+          "label": "chitchat",
+          "pred": "chitchat",
+          "confidence": 0.8,
+          "latency_ms": 0,
+          "input_tokens": 0,
+          "cost_usd": 0.0,
+          "note": "keyword_score"
+        },
+        {
+          "text": "谢谢你的帮助",
+          "label": "chitchat",
+          "pred": "chitchat",
+          "confidence": 0.7,
+          "latency_ms": 0,
+          "input_tokens": 0,
+          "cost_usd": 0.0,
+          "note": "keyword_score"
+        },
+        {
+          "text": "早上好呀",
+          "label": "chitchat",
+          "pred": "chitchat",
+          "confidence": 0.7,
+          "latency_ms": 0,
+          "input_tokens": 0,
+          "cost_usd": 0.0,
+          "note": "keyword_score"
+        },
+        {
+          "text": "你是谁？",
+          "label": "chitchat",
+          "pred": "chitchat",
+          "confidence": 0.7,
+          "latency_ms": 0,
+          "input_tokens": 0,
+          "cost_usd": 0.0,
+          "note": "keyword_score"
+        },
+        {
+          "text": "再见，拜拜",
+          "label": "chitchat",
+          "pred": "chitchat",
+          "confidence": 0.8,
+          "latency_ms": 0,
+          "input_tokens": 0,
+          "cost_usd": 0.0,
+          "note": "keyword_score"
+        },
+        {
+          "text": "今天天气怎么样",
+          "label": "chitchat",
+          "pred": "knowledge",
+          "confidence": 0.7,
+          "latency_ms": 0,
+          "input_tokens": 0,
+          "cost_usd": 0.0,
+          "note": "keyword_score"
+        },
+        {
+          "text": "讲个笑话吧",
+          "label": "chitchat",
+          "pred": "chitchat",
+          "confidence": 0.7,
+          "latency_ms": 0,
+          "input_tokens": 0,
+          "cost_usd": 0.0,
+          "note": "keyword_score"
+        },
+        {
+          "text": "我好无聊啊",
+          "label": "chitchat",
+          "pred": "chitchat",
+          "confidence": 0.7,
+          "latency_ms": 0,
+          "input_tokens": 0,
+          "cost_usd": 0.0,
+          "note": "keyword_score"
+        },
+        {
+          "text": "你是机器人还是真人",
+          "label": "chitchat",
+          "pred": "uncertain",
+          "confidence": 0.0,
+          "latency_ms": 0,
+          "input_tokens": 0,
+          "cost_usd": 0.0,
+          "note": "no_keyword_match"
+        },
+        {
+          "text": "晚安",
+          "label": "chitchat",
+          "pred": "uncertain",
+          "confidence": 0.0,
+          "latency_ms": 0,
+          "input_tokens": 0,
+          "cost_usd": 0.0,
+          "note": "no_keyword_match"
+        },
+        {
+          "text": "哈哈，你真有趣",
+          "label": "chitchat",
+          "pred": "uncertain",
+          "confidence": 0.0,
+          "latency_ms": 0,
+          "input_tokens": 0,
+          "cost_usd": 0.0,
+          "note": "no_keyword_match"
+        },
+        {
+          "text": "不用了，谢谢",
+          "label": "chitchat",
+          "pred": "chitchat",
+          "confidence": 0.7,
+          "latency_ms": 0,
+          "input_tokens": 0,
+          "cost_usd": 0.0,
+          "note": "keyword_score"
+        },
+        {
+          "text": "随便聊聊吧",
+          "label": "chitchat",
+          "pred": "uncertain",
+          "confidence": 0.0,
+          "latency_ms": 0,
+          "input_tokens": 0,
+          "cost_usd": 0.0,
+          "note": "no_keyword_match"
+        },
+        {
+          "text": "下午好",
+          "label": "chitchat",
+          "pred": "chitchat",
+          "confidence": 0.7,
+          "latency_ms": 0,
+          "input_tokens": 0,
+          "cost_usd": 0.0,
+          "note": "keyword_score"
+        },
+        {
+          "text": "我要转人工",
+          "label": "human",
+          "pred": "human",
+          "confidence": 0.95,
+          "latency_ms": 0,
+          "input_tokens": 0,
+          "cost_usd": 0.0,
+          "note": "explicit_human_regex"
+        },
+        {
+          "text": "给我接人工客服",
+          "label": "human",
+          "pred": "human",
+          "confidence": 0.95,
+          "latency_ms": 0,
+          "input_tokens": 0,
+          "cost_usd": 0.0,
+          "note": "explicit_human_regex"
+        },
+        {
+          "text": "不要机器人，找人工",
+          "label": "human",
+          "pred": "human",
+          "confidence": 0.95,
+          "latency_ms": 0,
+          "input_tokens": 0,
+          "cost_usd": 0.0,
+          "note": "explicit_human_regex"
+        },
+        {
+          "text": "我要投诉你们",
+          "label": "human",
+          "pred": "human",
+          "confidence": 0.7,
+          "latency_ms": 0,
+          "input_tokens": 0,
+          "cost_usd": 0.0,
+          "note": "keyword_score"
+        },
+        {
+          "text": "你们这是欺诈，我要举报",
+          "label": "human",
+          "pred": "human",
+          "confidence": 0.7,
+          "latency_ms": 0,
+          "input_tokens": 0,
+          "cost_usd": 0.0,
+          "note": "keyword_score"
+        },
+        {
+          "text": "商品质量太差了，我要找你们领导",
+          "label": "human",
+          "pred": "human",
+          "confidence": 0.95,
+          "latency_ms": 0,
+          "input_tokens": 0,
+          "cost_usd": 0.0,
+          "note": "explicit_human_regex"
+        },
+        {
+          "text": "我要维权，马上给我转人工客服",
+          "label": "human",
+          "pred": "human",
+          "confidence": 0.95,
+          "latency_ms": 0,
+          "input_tokens": 0,
+          "cost_usd": 0.0,
+          "note": "explicit_human_regex"
+        },
+        {
+          "text": "气死我了，叫你们经理出来",
+          "label": "human",
+          "pred": "human",
+          "confidence": 0.95,
+          "latency_ms": 0,
+          "input_tokens": 0,
+          "cost_usd": 0.0,
+          "note": "explicit_human_regex"
+        },
+        {
+          "text": "我要差评，然后找人工处理",
+          "label": "human",
+          "pred": "human",
+          "confidence": 0.95,
+          "latency_ms": 0,
+          "input_tokens": 0,
+          "cost_usd": 0.0,
+          "note": "explicit_human_regex"
+        },
+        {
+          "text": "转人工服务",
+          "label": "human",
+          "pred": "human",
+          "confidence": 0.95,
+          "latency_ms": 0,
+          "input_tokens": 0,
+          "cost_usd": 0.0,
+          "note": "explicit_human_regex"
+        },
+        {
+          "text": "我要找真人客服，不想跟机器人说",
+          "label": "human",
+          "pred": "human",
+          "confidence": 0.95,
+          "latency_ms": 0,
+          "input_tokens": 0,
+          "cost_usd": 0.0,
+          "note": "explicit_human_regex"
+        },
+        {
+          "text": "你们客服态度太差了，我要投诉",
+          "label": "human",
+          "pred": "human",
+          "confidence": 0.7,
+          "latency_ms": 0,
+          "input_tokens": 0,
+          "cost_usd": 0.0,
+          "note": "keyword_score"
+        },
+        {
+          "text": "这是骗子吧，我要举报你们",
+          "label": "human",
+          "pred": "human",
+          "confidence": 0.8,
+          "latency_ms": 0,
+          "input_tokens": 0,
+          "cost_usd": 0.0,
+          "note": "keyword_score"
+        },
+        {
+          "text": "给我换人工，马上",
+          "label": "human",
+          "pred": "uncertain",
+          "confidence": 0.0,
+          "latency_ms": 0,
+          "input_tokens": 0,
+          "cost_usd": 0.0,
+          "note": "no_keyword_match"
+        },
+        {
+          "text": "我要投诉，这事必须升级处理",
+          "label": "human",
+          "pred": "human",
+          "confidence": 0.7,
+          "latency_ms": 0,
+          "input_tokens": 0,
+          "cost_usd": 0.0,
+          "note": "keyword_score"
+        }
+      ]
+    },
+    {
+      "method": "llm",
+      "samples": 60,
+      "accuracy": 0.9833,
+      "macro_f1": 0.9833,
+      "avg_latency_ms": 519.6,
+      "p95_latency_ms": 2426,
+      "total_input_tokens": 3543,
+      "total_cost_usd": 0.001084,
+      "avg_cost_usd": 1.807e-05,
+      "unresolved_or_error": 0,
+      "per_class": {
+        "knowledge": {
+          "precision": 1.0,
+          "recall": 0.9333,
+          "f1": 0.9655,
+          "support": 15
+        },
+        "order": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 15
+        },
+        "chitchat": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 15
+        },
+        "human": {
+          "precision": 0.9375,
+          "recall": 1.0,
+          "f1": 0.9677,
+          "support": 15
+        }
+      },
+      "errors": {
+        "knowledge->human": 1
+      },
+      "details": [
+        {
+          "text": "签收后几天内可以无理由退货？",
+          "label": "knowledge",
+          "pred": "knowledge",
+          "confidence": 0.0,
+          "latency_ms": 2540,
+          "input_tokens": 63,
+          "output_tokens": 1,
+          "cost_usd": 1.861111111111111e-05,
+          "note": "raw='knowledge'"
+        },
+        {
+          "text": "退款一般多久到账？",
+          "label": "knowledge",
+          "pred": "knowledge",
+          "confidence": 0.0,
+          "latency_ms": 2426,
+          "input_tokens": 59,
+          "output_tokens": 1,
+          "cost_usd": 1.75e-05,
+          "note": "raw='knowledge'"
+        },
+        {
+          "text": "退货运费由谁承担？",
+          "label": "knowledge",
+          "pred": "knowledge",
+          "confidence": 0.0,
+          "latency_ms": 2606,
+          "input_tokens": 60,
+          "output_tokens": 1,
+          "cost_usd": 1.7777777777777777e-05,
+          "note": "raw='knowledge'"
+        },
+        {
+          "text": "发票怎么开？",
+          "label": "knowledge",
+          "pred": "knowledge",
+          "confidence": 0.0,
+          "latency_ms": 2537,
+          "input_tokens": 57,
+          "output_tokens": 1,
+          "cost_usd": 1.6944444444444446e-05,
+          "note": "raw='knowledge'"
+        },
+        {
+          "text": "商品保修期是多长时间？",
+          "label": "knowledge",
+          "pred": "knowledge",
+          "confidence": 0.0,
+          "latency_ms": 284,
+          "input_tokens": 59,
+          "output_tokens": 1,
+          "cost_usd": 1.75e-05,
+          "note": "raw='knowledge'"
+        },
+        {
+          "text": "耳机支持七天无理由退货吗？",
+          "label": "knowledge",
+          "pred": "knowledge",
+          "confidence": 0.0,
+          "latency_ms": 349,
+          "input_tokens": 61,
+          "output_tokens": 1,
+          "cost_usd": 1.8055555555555555e-05,
+          "note": "raw='knowledge'"
+        },
+        {
+          "text": "换货需要满足什么条件？",
+          "label": "knowledge",
+          "pred": "knowledge",
+          "confidence": 0.0,
+          "latency_ms": 300,
+          "input_tokens": 60,
+          "output_tokens": 1,
+          "cost_usd": 1.7777777777777777e-05,
+          "note": "raw='knowledge'"
+        },
+        {
+          "text": "定制商品可以退货吗？",
+          "label": "knowledge",
+          "pred": "knowledge",
+          "confidence": 0.0,
+          "latency_ms": 307,
+          "input_tokens": 59,
+          "output_tokens": 1,
+          "cost_usd": 1.75e-05,
+          "note": "raw='knowledge'"
+        },
+        {
+          "text": "你们支持哪些支付方式？",
+          "label": "knowledge",
+          "pred": "knowledge",
+          "confidence": 0.0,
+          "latency_ms": 282,
+          "input_tokens": 59,
+          "output_tokens": 1,
+          "cost_usd": 1.75e-05,
+          "note": "raw='knowledge'"
+        },
+        {
+          "text": "会员有什么优惠活动？",
+          "label": "knowledge",
+          "pred": "knowledge",
+          "confidence": 0.0,
+          "latency_ms": 278,
+          "input_tokens": 58,
+          "output_tokens": 1,
+          "cost_usd": 1.7222222222222224e-05,
+          "note": "raw='knowledge'"
+        },
+        {
+          "text": "这款耳机有什么规格参数？",
+          "label": "knowledge",
+          "pred": "knowledge",
+          "confidence": 0.0,
+          "latency_ms": 316,
+          "input_tokens": 59,
+          "output_tokens": 1,
+          "cost_usd": 1.75e-05,
+          "note": "raw='knowledge'"
+        },
+        {
+          "text": "售后维修流程是什么？",
+          "label": "knowledge",
+          "pred": "knowledge",
+          "confidence": 0.0,
+          "latency_ms": 199,
+          "input_tokens": 58,
+          "output_tokens": 1,
+          "cost_usd": 1.7222222222222224e-05,
+          "note": "raw='knowledge'"
+        },
+        {
+          "text": "怎么联系客服处理退货？",
+          "label": "knowledge",
+          "pred": "human",
+          "confidence": 0.0,
+          "latency_ms": 452,
+          "input_tokens": 59,
+          "output_tokens": 1,
+          "cost_usd": 1.75e-05,
+          "note": "raw='human'"
+        },
+        {
+          "text": "保修期内维修收费吗？",
+          "label": "knowledge",
+          "pred": "knowledge",
+          "confidence": 0.0,
+          "latency_ms": 441,
+          "input_tokens": 59,
+          "output_tokens": 1,
+          "cost_usd": 1.75e-05,
+          "note": "raw='knowledge'"
+        },
+        {
+          "text": "拆封后的贴身用品能退吗？",
+          "label": "knowledge",
+          "pred": "knowledge",
+          "confidence": 0.0,
+          "latency_ms": 299,
+          "input_tokens": 62,
+          "output_tokens": 1,
+          "cost_usd": 1.8333333333333333e-05,
+          "note": "raw='knowledge'"
+        },
+        {
+          "text": "帮我查一下订单 O20261001001",
+          "label": "order",
+          "pred": "order",
+          "confidence": 0.0,
+          "latency_ms": 308,
+          "input_tokens": 62,
+          "output_tokens": 1,
+          "cost_usd": 1.8333333333333333e-05,
+          "note": "raw='order'"
+        },
+        {
+          "text": "我的订单什么时候发货？",
+          "label": "order",
+          "pred": "order",
+          "confidence": 0.0,
+          "latency_ms": 193,
+          "input_tokens": 58,
+          "output_tokens": 1,
+          "cost_usd": 1.7222222222222224e-05,
+          "note": "raw='order'"
+        },
+        {
+          "text": "O20261002002 现在物流到哪了？",
+          "label": "order",
+          "pred": "order",
+          "confidence": 0.0,
+          "latency_ms": 318,
+          "input_tokens": 65,
+          "output_tokens": 1,
+          "cost_usd": 1.9166666666666664e-05,
+          "note": "raw='order'"
+        },
+        {
+          "text": "查一下快递单号 SF1234567890",
+          "label": "order",
+          "pred": "order",
+          "confidence": 0.0,
+          "latency_ms": 342,
+          "input_tokens": 63,
+          "output_tokens": 1,
+          "cost_usd": 1.861111111111111e-05,
+          "note": "raw='order'"
+        },
+        {
+          "text": "我买的耳机怎么还没到？",
+          "label": "order",
+          "pred": "order",
+          "confidence": 0.0,
+          "latency_ms": 285,
+          "input_tokens": 60,
+          "output_tokens": 1,
+          "cost_usd": 1.7777777777777777e-05,
+          "note": "raw='order'"
+        },
+        {
+          "text": "订单显示已签收但我没收到",
+          "label": "order",
+          "pred": "order",
+          "confidence": 0.0,
+          "latency_ms": 317,
+          "input_tokens": 61,
+          "output_tokens": 1,
+          "cost_usd": 1.8055555555555555e-05,
+          "note": "raw='order'"
+        },
+        {
+          "text": "帮我看看我的包裹走到哪里了",
+          "label": "order",
+          "pred": "order",
+          "confidence": 0.0,
+          "latency_ms": 375,
+          "input_tokens": 60,
+          "output_tokens": 1,
+          "cost_usd": 1.7777777777777777e-05,
+          "note": "raw='order'"
+        },
+        {
+          "text": "这笔订单能加急发货吗？",
+          "label": "order",
+          "pred": "order",
+          "confidence": 0.0,
+          "latency_ms": 271,
+          "input_tokens": 61,
+          "output_tokens": 1,
+          "cost_usd": 1.8055555555555555e-05,
+          "note": "raw='order'"
+        },
+        {
+          "text": "物流好几天没更新了，帮我查一下",
+          "label": "order",
+          "pred": "order",
+          "confidence": 0.0,
+          "latency_ms": 278,
+          "input_tokens": 63,
+          "output_tokens": 1,
+          "cost_usd": 1.861111111111111e-05,
+          "note": "raw='order'"
+        },
+        {
+          "text": "订单 O20261003003 的状态是什么",
+          "label": "order",
+          "pred": "order",
+          "confidence": 0.0,
+          "latency_ms": 288,
+          "input_tokens": 62,
+          "output_tokens": 1,
+          "cost_usd": 1.8333333333333333e-05,
+          "note": "raw='order'"
+        },
+        {
+          "text": "我昨天的订单怎么还没发货",
+          "label": "order",
+          "pred": "order",
+          "confidence": 0.0,
+          "latency_ms": 291,
+          "input_tokens": 59,
+          "output_tokens": 1,
+          "cost_usd": 1.75e-05,
+          "note": "raw='order'"
+        },
+        {
+          "text": "帮我看下这个订单的配送进度",
+          "label": "order",
+          "pred": "order",
+          "confidence": 0.0,
+          "latency_ms": 899,
+          "input_tokens": 61,
+          "output_tokens": 1,
+          "cost_usd": 1.8055555555555555e-05,
+          "note": "raw='order'"
+        },
+        {
+          "text": "快递员联系不上怎么办，帮我查下物流",
+          "label": "order",
+          "pred": "order",
+          "confidence": 0.0,
+          "latency_ms": 292,
+          "input_tokens": 63,
+          "output_tokens": 1,
+          "cost_usd": 1.861111111111111e-05,
+          "note": "raw='order'"
+        },
+        {
+          "text": "订单里的商品什么时候能送到",
+          "label": "order",
+          "pred": "order",
+          "confidence": 0.0,
+          "latency_ms": 385,
+          "input_tokens": 59,
+          "output_tokens": 1,
+          "cost_usd": 1.75e-05,
+          "note": "raw='order'"
+        },
+        {
+          "text": "查一下 O20261004004 这单到哪了",
+          "label": "order",
+          "pred": "order",
+          "confidence": 0.0,
+          "latency_ms": 310,
+          "input_tokens": 66,
+          "output_tokens": 1,
+          "cost_usd": 1.9444444444444445e-05,
+          "note": "raw='order'"
+        },
+        {
+          "text": "你好",
+          "label": "chitchat",
+          "pred": "chitchat",
+          "confidence": 0.0,
+          "latency_ms": 292,
+          "input_tokens": 54,
+          "output_tokens": 3,
+          "cost_usd": 1.8333333333333333e-05,
+          "note": "raw='chitchat'"
+        },
+        {
+          "text": "嗨，在吗",
+          "label": "chitchat",
+          "pred": "chitchat",
+          "confidence": 0.0,
+          "latency_ms": 332,
+          "input_tokens": 57,
+          "output_tokens": 3,
+          "cost_usd": 1.9166666666666664e-05,
+          "note": "raw='chitchat'"
+        },
+        {
+          "text": "谢谢你的帮助",
+          "label": "chitchat",
+          "pred": "chitchat",
+          "confidence": 0.0,
+          "latency_ms": 401,
+          "input_tokens": 56,
+          "output_tokens": 3,
+          "cost_usd": 1.888888888888889e-05,
+          "note": "raw='chitchat'"
+        },
+        {
+          "text": "早上好呀",
+          "label": "chitchat",
+          "pred": "chitchat",
+          "confidence": 0.0,
+          "latency_ms": 486,
+          "input_tokens": 56,
+          "output_tokens": 3,
+          "cost_usd": 1.888888888888889e-05,
+          "note": "raw='chitchat'"
+        },
+        {
+          "text": "你是谁？",
+          "label": "chitchat",
+          "pred": "chitchat",
+          "confidence": 0.0,
+          "latency_ms": 302,
+          "input_tokens": 55,
+          "output_tokens": 3,
+          "cost_usd": 1.861111111111111e-05,
+          "note": "raw='chitchat'"
+        },
+        {
+          "text": "再见，拜拜",
+          "label": "chitchat",
+          "pred": "chitchat",
+          "confidence": 0.0,
+          "latency_ms": 290,
+          "input_tokens": 57,
+          "output_tokens": 3,
+          "cost_usd": 1.9166666666666664e-05,
+          "note": "raw='chitchat'"
+        },
+        {
+          "text": "今天天气怎么样",
+          "label": "chitchat",
+          "pred": "chitchat",
+          "confidence": 0.0,
+          "latency_ms": 1110,
+          "input_tokens": 56,
+          "output_tokens": 3,
+          "cost_usd": 1.888888888888889e-05,
+          "note": "raw='chitchat'"
+        },
+        {
+          "text": "讲个笑话吧",
+          "label": "chitchat",
+          "pred": "chitchat",
+          "confidence": 0.0,
+          "latency_ms": 595,
+          "input_tokens": 57,
+          "output_tokens": 3,
+          "cost_usd": 1.9166666666666664e-05,
+          "note": "raw='chitchat'"
+        },
+        {
+          "text": "我好无聊啊",
+          "label": "chitchat",
+          "pred": "chitchat",
+          "confidence": 0.0,
+          "latency_ms": 303,
+          "input_tokens": 56,
+          "output_tokens": 3,
+          "cost_usd": 1.888888888888889e-05,
+          "note": "raw='chitchat'"
+        },
+        {
+          "text": "你是机器人还是真人",
+          "label": "chitchat",
+          "pred": "chitchat",
+          "confidence": 0.0,
+          "latency_ms": 330,
+          "input_tokens": 57,
+          "output_tokens": 3,
+          "cost_usd": 1.9166666666666664e-05,
+          "note": "raw='chitchat'"
+        },
+        {
+          "text": "晚安",
+          "label": "chitchat",
+          "pred": "chitchat",
+          "confidence": 0.0,
+          "latency_ms": 920,
+          "input_tokens": 54,
+          "output_tokens": 3,
+          "cost_usd": 1.8333333333333333e-05,
+          "note": "raw='chitchat'"
+        },
+        {
+          "text": "哈哈，你真有趣",
+          "label": "chitchat",
+          "pred": "chitchat",
+          "confidence": 0.0,
+          "latency_ms": 495,
+          "input_tokens": 57,
+          "output_tokens": 3,
+          "cost_usd": 1.9166666666666664e-05,
+          "note": "raw='chitchat'"
+        },
+        {
+          "text": "不用了，谢谢",
+          "label": "chitchat",
+          "pred": "chitchat",
+          "confidence": 0.0,
+          "latency_ms": 230,
+          "input_tokens": 57,
+          "output_tokens": 3,
+          "cost_usd": 1.9166666666666664e-05,
+          "note": "raw='chitchat'"
+        },
+        {
+          "text": "随便聊聊吧",
+          "label": "chitchat",
+          "pred": "chitchat",
+          "confidence": 0.0,
+          "latency_ms": 432,
+          "input_tokens": 56,
+          "output_tokens": 3,
+          "cost_usd": 1.888888888888889e-05,
+          "note": "raw='chitchat'"
+        },
+        {
+          "text": "下午好",
+          "label": "chitchat",
+          "pred": "chitchat",
+          "confidence": 0.0,
+          "latency_ms": 292,
+          "input_tokens": 55,
+          "output_tokens": 3,
+          "cost_usd": 1.861111111111111e-05,
+          "note": "raw='chitchat'"
+        },
+        {
+          "text": "我要转人工",
+          "label": "human",
+          "pred": "human",
+          "confidence": 0.0,
+          "latency_ms": 317,
+          "input_tokens": 56,
+          "output_tokens": 1,
+          "cost_usd": 1.6666666666666667e-05,
+          "note": "raw='human'"
+        },
+        {
+          "text": "给我接人工客服",
+          "label": "human",
+          "pred": "human",
+          "confidence": 0.0,
+          "latency_ms": 571,
+          "input_tokens": 57,
+          "output_tokens": 1,
+          "cost_usd": 1.6944444444444446e-05,
+          "note": "raw='human'"
+        },
+        {
+          "text": "不要机器人，找人工",
+          "label": "human",
+          "pred": "human",
+          "confidence": 0.0,
+          "latency_ms": 372,
+          "input_tokens": 58,
+          "output_tokens": 1,
+          "cost_usd": 1.7222222222222224e-05,
+          "note": "raw='human'"
+        },
+        {
+          "text": "我要投诉你们",
+          "label": "human",
+          "pred": "human",
+          "confidence": 0.0,
+          "latency_ms": 251,
+          "input_tokens": 56,
+          "output_tokens": 1,
+          "cost_usd": 1.6666666666666667e-05,
+          "note": "raw='human'"
+        },
+        {
+          "text": "你们这是欺诈，我要举报",
+          "label": "human",
+          "pred": "human",
+          "confidence": 0.0,
+          "latency_ms": 270,
+          "input_tokens": 59,
+          "output_tokens": 1,
+          "cost_usd": 1.75e-05,
+          "note": "raw='human'"
+        },
+        {
+          "text": "商品质量太差了，我要找你们领导",
+          "label": "human",
+          "pred": "human",
+          "confidence": 0.0,
+          "latency_ms": 376,
+          "input_tokens": 62,
+          "output_tokens": 1,
+          "cost_usd": 1.8333333333333333e-05,
+          "note": "raw='human'"
+        },
+        {
+          "text": "我要维权，马上给我转人工客服",
+          "label": "human",
+          "pred": "human",
+          "confidence": 0.0,
+          "latency_ms": 433,
+          "input_tokens": 61,
+          "output_tokens": 1,
+          "cost_usd": 1.8055555555555555e-05,
+          "note": "raw='human'"
+        },
+        {
+          "text": "气死我了，叫你们经理出来",
+          "label": "human",
+          "pred": "human",
+          "confidence": 0.0,
+          "latency_ms": 307,
+          "input_tokens": 61,
+          "output_tokens": 1,
+          "cost_usd": 1.8055555555555555e-05,
+          "note": "raw='human'"
+        },
+        {
+          "text": "我要差评，然后找人工处理",
+          "label": "human",
+          "pred": "human",
+          "confidence": 0.0,
+          "latency_ms": 316,
+          "input_tokens": 61,
+          "output_tokens": 1,
+          "cost_usd": 1.8055555555555555e-05,
+          "note": "raw='human'"
+        },
+        {
+          "text": "转人工服务",
+          "label": "human",
+          "pred": "human",
+          "confidence": 0.0,
+          "latency_ms": 335,
+          "input_tokens": 56,
+          "output_tokens": 1,
+          "cost_usd": 1.6666666666666667e-05,
+          "note": "raw='human'"
+        },
+        {
+          "text": "我要找真人客服，不想跟机器人说",
+          "label": "human",
+          "pred": "human",
+          "confidence": 0.0,
+          "latency_ms": 362,
+          "input_tokens": 62,
+          "output_tokens": 1,
+          "cost_usd": 1.8333333333333333e-05,
+          "note": "raw='human'"
+        },
+        {
+          "text": "你们客服态度太差了，我要投诉",
+          "label": "human",
+          "pred": "human",
+          "confidence": 0.0,
+          "latency_ms": 681,
+          "input_tokens": 61,
+          "output_tokens": 1,
+          "cost_usd": 1.8055555555555555e-05,
+          "note": "raw='human'"
+        },
+        {
+          "text": "这是骗子吧，我要举报你们",
+          "label": "human",
+          "pred": "human",
+          "confidence": 0.0,
+          "latency_ms": 302,
+          "input_tokens": 60,
+          "output_tokens": 1,
+          "cost_usd": 1.7777777777777777e-05,
+          "note": "raw='human'"
+        },
+        {
+          "text": "给我换人工，马上",
+          "label": "human",
+          "pred": "human",
+          "confidence": 0.0,
+          "latency_ms": 334,
+          "input_tokens": 58,
+          "output_tokens": 1,
+          "cost_usd": 1.7222222222222224e-05,
+          "note": "raw='human'"
+        },
+        {
+          "text": "我要投诉，这事必须升级处理",
+          "label": "human",
+          "pred": "human",
+          "confidence": 0.0,
+          "latency_ms": 370,
+          "input_tokens": 60,
+          "output_tokens": 1,
+          "cost_usd": 1.7777777777777777e-05,
+          "note": "raw='human'"
+        }
+      ],
+      "total_output_tokens": 90,
+      "total_cost_cny": 0.007806
+    }
+  ]
+}

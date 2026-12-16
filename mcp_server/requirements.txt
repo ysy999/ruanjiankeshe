@@ -1,4 +1,5 @@
-fastmcp
+# fastmcp 4.x 会连带升级 starlette/mcp 到与 FastAPI 0.119 不兼容的版本，固定在大版本 2。
+fastmcp<3
 python-dotenv
 sqlalchemy
 pymysql
